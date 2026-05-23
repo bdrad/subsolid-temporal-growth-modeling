@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+*.pt
+*.pth
+wandb/
+data/
+*.csv
+*.parquet
+*.nii
+*.nii.gz
+*.mhd
+*.raw
+.env

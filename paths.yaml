@@ -1,0 +1,63 @@
+# ===========================================================================
+# paths.yaml — Single-source path configuration for the full pipeline.
+#
+# Update these entries to match your local filesystem before running any
+# script. Every script in this repository reads paths exclusively from
+# this file; no paths are hardcoded in source code.
+# ===========================================================================
+
+# Root directory containing all imaging data and derived outputs.
+data_root: "/path/to/your/data"
+
+# ---- Inputs ----
+
+# CSV mapping each scan to its image and nodule-mask file paths.
+# Required columns: PatientID, ScanNumber, StudyDate, Series,
+#                   SeriesInstanceUID, imagePath, maskPath
+scan_metadata_csv: "${data_root}/scan_metadata.csv"
+
+# Nodule-level annotation table from any detection/segmentation algorithm.
+# Required columns: FindingUID, PatientID, SeriesInstanceUID, StudyDate,
+#                   Long, Short (axis diameters in mm)
+nodule_annotations_csv: "${data_root}/nodule_annotations.csv"
+
+# Processed nodule annotations with per-nodule segmentation geometry.
+# Required columns: PatientID, SeriesInstanceUID, mask_label, FindingUID,
+#                   NoduleTypeStr, segmentation (JSON with mask_label,
+#                   sitk_volume_mm3, image_mhd, mask_mhd, bbox_zyx)
+nodule_segmentations_csv: "${data_root}/nodule_segmentations.csv"
+
+# Patient IDs to include in registration (one PatientID per row).
+registration_pids_csv: "${data_root}/registration_pids.csv"
+
+# ---- Intermediate / Output Directories ----
+
+# Converted NIfTI images (one subdirectory per patient).
+nifti_dir: "${data_root}/nifti"
+
+# Registration outputs (tracked nodules, pairwise matches, errors).
+registration_dir: "${data_root}/registrations"
+
+# Pre-extracted 3D crops for model training.
+crop_dir: "${data_root}/crops"
+
+# ---- Pipeline Outputs ----
+
+# All nodule-pair growth labels and VDT values.
+nodule_pairs_csv: "${data_root}/nodule_pairs.csv"
+
+# Pairs augmented with crop file paths (input to discriminative model).
+discriminative_pairs_csv: "${data_root}/nodule_pairs_with_crops.csv"
+
+# Pairs with both start and end mask crops (input to generative model).
+generative_pairs_csv: "${data_root}/nodule_pairs_with_crops_full.csv"
+
+# ---- Model I/O ----
+
+# Directory for saved model checkpoints.
+model_output_dir: "${data_root}/model_checkpoints"
+
+# Patient-level train/val/test split files (one PatientID column each).
+train_pids_csv: "${data_root}/splits/train_pids.csv"
+val_pids_csv: "${data_root}/splits/val_pids.csv"
+test_pids_csv: "${data_root}/splits/test_pids.csv"
